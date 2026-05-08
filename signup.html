@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1A1A1A">
+    <meta name="description" content="STPL - Service Tyre Private Limited Complaint Management System">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="STPL CMS">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>Sign Up - STPL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #FFFFFF;
+            --secondary-bg: #F5F5F5;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --accent-color: #1A1A1A;
+            --accent-hover: #333333;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #DC2626;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: url('Gemini_Generated_Image_5sr3gj5sr3gj5sr3.png') repeat-y left center;
+            background-size: 150px auto;
+            background-color: #FFFFFF;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 1.5rem 1rem;
+            background: transparent;
+            border-bottom: 1px solid var(--border-color);
+            animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo {
+            /* logo wrapper - styling removed to match hostel */
+        }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .brand-logo img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .logo-text { text-align: center; }
+
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 3px;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .signup-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .signup-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.5rem;
+            max-width: 320px;
+            width: 92%;
+            margin: 0 auto;
+            width: 92%;
+            margin: 0 auto;
+            box-shadow: 0 25px 80px var(--shadow),
+                        0 0 0 1px rgba(255, 255, 255, 0.5);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .signup-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .signup-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .required { color: var(--error); }
+
+        .form-input {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            background: rgba(245, 245, 245, 0.8);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+            background: #FFFFFF;
+        }
+
+        .form-input::placeholder { color: var(--text-muted); }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-select option {
+            background: var(--secondary-bg);
+            color: var(--text-primary);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+            border: none;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.2);
+            margin-top: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(26, 26, 26, 0.3);
+        }
+
+        .error-message {
+            display: none;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: var(--error);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .error-message.active {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .login-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        footer {
+            background: transparent;
+            padding: 1rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            margin-top: 0.75rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover { color: var(--accent-color); }
+
+        @media (max-width: 480px) {
+            header { padding: 0.75rem; }
+            .brand-logo { width: 65px;
+            height: 65px; }
+            .logo-text h1 { font-size: 1.3rem; letter-spacing: 2px; }
+            .logo-text p { font-size: 0.6rem; letter-spacing: 1px; }
+            .bg-pattern {
+                background-size: 80px auto;
+            }
+            .form-card, .login-container, .signup-container, .dashboard-card {
+                max-width: 260px !important;
+                width: 88% !important;
+                padding: 1rem !important;
+                border-radius: 14px !important;
+            }
+            .form-input, .form-select, .login-btn, .signup-btn, .submit-btn, .btn-submit {
+                padding: 0.6rem 0.75rem !important;
+                font-size: 0.85rem !important;
+            }
+            .form-label {
+                font-size: 0.75rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+            .form-group {
+                margin-bottom: 0.6rem !important;
+            }
+            .card-title, .login-title, .signup-title, .dashboard-title {
+                font-size: 1.1rem !important;
+            }
+            .card-subtitle, .login-subtitle, .signup-subtitle, .dashboard-subtitle {
+                font-size: 0.75rem !important;
+            }
+            .action-btn, .back-btn, .logout-btn, .nav-btn {
+                padding: 0.5rem 0.75rem !important;
+                font-size: 0.8rem !important;
+            }
+            .nav-btn-title {
+                font-size: 0.8rem !important;
+            }
+            .nav-btn-subtitle {
+                font-size: 0.7rem !important;
+            }
+            .divider {
+                margin: 0.75rem 0 !important;
+            }
+            .video-upload-wrapper, .video-upload-card {
+                padding: 0.75rem !important;
+            }
+            .upload-icon, .video-icon {
+                font-size: 1.5rem !important;
+            }
+            .upload-text, .video-upload-wrapper p {
+                font-size: 0.75rem !important;
+            }
+            .upload-label, .btn-video {
+                padding: 0.4rem 0.75rem !important;
+                font-size: 0.75rem !important;
+            }
+            footer {
+                padding: 0.75rem !important;
+            }
+            footer p {
+                font-size: 0.7rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .bg-pattern {
+                background-size: 120px auto;
+            }
+            .form-card, .login-container, .signup-container, .dashboard-card {
+                max-width: 300px;
+                width: 90%;
+            }
+        }
+            .signup-container {
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-inner">
+                <div class="brand-logo">
+                    <img src="logo.png" alt="STPL Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>STPL</h1>
+                    <p>Service Tyre Private Limited</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="signup-section">
+            <div class="signup-container">
+                <div class="signup-header">
+                    <h2 class="signup-title">Create Account</h2>
+                    <p class="signup-subtitle">Sign up to get started</p>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label class="form-label">Employee ID <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="empId" placeholder="Enter your employee ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email <span class="required">*</span></label>
+                        <input type="email" class="form-input" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" class="form-input" id="mobile" placeholder="Enter your mobile number" required>
+                    </div>
+
+                    <div class="form-group" id="roleGroup">
+                        <label class="form-label">Role <span class="required">*</span></label>
+                        <select class="form-select" id="role" required>
+                            <option value="" disabled selected>Select your role</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Employee">Employee</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="hostelGroup">
+                        <label class="form-label">Hostel <span class="required">*</span></label>
+                        <select class="form-select" id="hostel" required>
+                            <option value="" disabled selected>Select your hostel</option>
+                            <option value="Vigo">Vigo</option>
+                            <option value="STPL">STPL</option>
+                            <option value="Champion">Champion</option>
+                            <option value="Saddiq">Saddiq</option>
+                            <option value="Colony">Colony</option>
+                            <option value="Murree">Murree</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="signup-btn">Sign Up</button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="index.html">Login here</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 STPL - Service Tyre Private Limited. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact Support</a>
+                <a href="#" class="footer-link">About Us</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function initializeManagerAccount() {
+            const managerExists = localStorage.getItem('user_4190123');
+            if (!managerExists) {
+                const managerData = {
+                    empId: '4190123',
+                    fullName: 'STPL',
+                    email: 'pakistanipride689@gmail.com',
+                    mobile: '03406786691',
+                    role: 'Manager',
+                    hostel: 'STPL',
+                    password: 'adminadmin',
+                    passwordSet: true,
+                    approvedAt: new Date().toLocaleString('en-PK', {
+                        year: 'numeric', month: 'short', day: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    })
+                };
+                localStorage.setItem('user_4190123', JSON.stringify(managerData));
+            }
+        })();
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const empId = document.getElementById('empId').value.trim();
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const role = document.getElementById('role').value;
+            const hostel = document.getElementById('hostel').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            const existingUser = localStorage.getItem('user_' + empId);
+            if (existingUser) {
+                errorMessage.textContent = 'Employee ID already registered! Please use a different ID.';
+                errorMessage.classList.add('active');
+                setTimeout(() => { errorMessage.classList.remove('active'); }, 3500);
+                return;
+            }
+
+            const existingRequest = localStorage.getItem('signup_request_' + empId);
+            if (existingRequest) {
+                const req = JSON.parse(existingRequest);
+                if (req.status === 'pending') {
+                    errorMessage.textContent = 'Your signup request is already pending approval.';
+                    errorMessage.classList.add('active');
+                    setTimeout(() => { errorMessage.classList.remove('active'); }, 4000);
+                    return;
+                }
+                if (req.status === 'rejected') {
+                    errorMessage.textContent = 'Your signup request was rejected. Please contact your manager.';
+                    errorMessage.classList.add('active');
+                    setTimeout(() => { errorMessage.classList.remove('active'); }, 4000);
+                    return;
+                }
+            }
+
+            const signupRequest = {
+                empId: empId,
+                fullName: fullName,
+                email: email,
+                mobile: mobile,
+                role: role,
+                hostel: hostel,
+                status: 'pending',
+                requestedAt: new Date().toLocaleString('en-PK', {
+                    year: 'numeric', month: 'short', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                })
+            };
+
+            localStorage.setItem('signup_request_' + empId, JSON.stringify(signupRequest));
+            showPendingScreen(fullName, empId);
+        }
+
+        function showPendingScreen(name, empId) {
+            const form = document.getElementById('signupForm');
+            const container = document.querySelector('.signup-container');
+            
+            form.style.display = 'none';
+            document.querySelector('.signup-title').textContent = 'Request Submitted';
+            document.querySelector('.signup-subtitle').textContent = 'Your account is pending approval';
+            document.getElementById('errorMessage').classList.remove('active');
+
+            const pendingDiv = document.createElement('div');
+            pendingDiv.innerHTML = `
+                <div style="text-align:center; padding: 1rem 0;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⏳</div>
+                    <p style="color:#1A1A1A; font-size:1rem; font-weight:600; margin-bottom:0.5rem;">
+                        Welcome, <span style="color:#F59E0B;">${name}</span>!
+                    </p>
+                    <p style="color:#666666; font-size:0.85rem; line-height:1.6; margin-bottom:1.2rem;">
+                        Your signup request has been submitted successfully.<br>
+                        Your account is <strong style="color:#F59E0B;">pending approval</strong>.
+                    </p>
+                    <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3);
+                        border-radius: 12px; padding: 1rem; margin-bottom: 1.2rem;">
+                        <p style="color:#F59E0B; font-size:0.8rem; font-weight:600;">
+                            Employee ID: <span style="color:#1A1A1A;">${empId}</span>
+                        </p>
+                        <p style="color:#F59E0B; font-size:0.8rem; font-weight:600; margin-top:0.3rem;">
+                            Status: <span style="color:#F59E0B;">PENDING</span>
+                        </p>
+                    </div>
+                    <a href="index.html" style="display:inline-block; padding:0.7rem 1.5rem; 
+                        background: linear-gradient(135deg, #1A1A1A, #333333); color:#fff; 
+                        text-decoration:none; border-radius:10px; font-weight:600; letter-spacing:0.5px;">
+                        Go to Login
+                    </a>
+                </div>
+            `;
+            container.appendChild(pendingDiv);
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(() => { console.log('ServiceWorker registration successful'); })
+                    .catch((err) => { console.log('ServiceWorker registration failed: ', err); });
+            });
+        }
+    </script>
+</body>
+</html>
